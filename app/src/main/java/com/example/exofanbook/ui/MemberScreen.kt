@@ -38,7 +38,8 @@ fun MemberScreen(vm: MemberViewModel = viewModel()) {
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
-                Text("Katalog member EXO", color = Color.White.copy(alpha = 0.9f))
+                Text("Masuk sebagai ${s.emailLogin}", color = Color.White.copy(alpha = 0.9f))
+                TextButton(onClick = vm::logout) { Text("Keluar (Logout)", color = Color.White) }
             }
         }
 

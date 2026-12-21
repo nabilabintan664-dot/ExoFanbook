@@ -1,5 +1,6 @@
 package com.example.exofanbook.data
 
+import com.example.exofanbook.security.TokenManager
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -10,15 +11,18 @@ import java.util.concurrent.TimeUnit
 object RetrofitClient {
     private val json = Json { ignoreUnknownKeys = true }
 
-    private val okHttp = OkHttpClient.Builder()
-        .connectTimeout(15, TimeUnit.SECONDS)
-        .readTimeout(15, TimeUnit.SECONDS)
-        .build()
+    fun createApi(tokenManager: TokenManager): MemberApi {
+        val client = OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(tokenManager))
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .build()
 
-    val api: MemberApi = Retrofit.Builder()
-        .baseUrl("https://exo-api-gj2x.vercel.app/")
-        .client(okHttp)
-        .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
-        .build()
-        .create(MemberApi::class.java)
+        return Retrofit.Builder()
+            .baseUrl("https://exo-api-gj2x.vercel.app/")
+            .client(client)
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(MemberApi::class.java)
+    }
 }

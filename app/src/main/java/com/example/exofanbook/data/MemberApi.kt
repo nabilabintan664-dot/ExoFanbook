@@ -8,6 +8,12 @@ import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface MemberApi {
+    @POST("api/auth/login")
+    suspend fun login(@Body req: AuthRequest): LoginResponse
+
+    @POST("api/auth/register")
+    suspend fun register(@Body req: AuthRequest): PesanResponse
+
     @GET("api/member")
     suspend fun ambilSemua(): List<Member>
 
