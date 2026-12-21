@@ -22,3 +22,15 @@ Aplikasi Android (Retrofit) -> REST API (Next.js di Vercel) -> Database Supabase
 1. Clone repository ini dan buka di Android Studio.
 2. Tunggu Gradle Sync selesai.
 3. Sambungkan HP atau emulator (harus ada internet), lalu klik Run.
+
+![Uploading image.png…]()
+
+
+## Autentikasi dan Authorize
+- Login dan daftar akun lewat endpoint /api/auth/login dan /api/auth/register (Supabase Auth)
+- Backend mengembalikan JWT. Aplikasi menyimpannya di EncryptedSharedPreferences (AES-256)
+- AuthInterceptor (OkHttp) memasang header "Authorization: Bearer <token>" di setiap request
+- Backend memeriksa token. Tanpa token atau token salah, server membalas 401
+- Authorize: data member bawaan hanya bisa dibaca. Ubah dan hapus hanya oleh pemiliknya, selain itu server membalas 403
+- Jika token kedaluwarsa (401), aplikasi menghapus sesi dan kembali ke layar login
+- Backend: https://github.com/nabilabintan664-dot/exo-api
