@@ -23,9 +23,6 @@ Aplikasi Android (Retrofit) -> REST API (Next.js di Vercel) -> Database Supabase
 2. Tunggu Gradle Sync selesai.
 3. Sambungkan HP atau emulator (harus ada internet), lalu klik Run.
 
-![Uploading image.png…]()
-
-
 ## Autentikasi dan Authorize
 - Login dan daftar akun lewat endpoint /api/auth/login dan /api/auth/register (Supabase Auth)
 - Backend mengembalikan JWT. Aplikasi menyimpannya di EncryptedSharedPreferences (AES-256)
